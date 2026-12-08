@@ -6,8 +6,6 @@ An appointment booking API for a small business (a salon, clinic, tutor or consu
 
 Built with **ASP.NET Core (.NET 10)**, **Entity Framework Core** and **SQL Server**, with automated tests, Docker and a GitHub Actions pipeline.
 
-> **Live demo:** _add your Azure URL here_ · **API docs:** `/swagger`
-
 ---
 
 ## Features
