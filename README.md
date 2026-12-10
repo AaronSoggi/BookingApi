@@ -27,7 +27,7 @@ Built with **ASP.NET Core (.NET 10)**, **Entity Framework Core** and **SQL Serve
 | Docs | OpenAPI + Swagger UI |
 | Tests | xUnit, `WebApplicationFactory` integration tests |
 | DevOps | Docker, Docker Compose, GitHub Actions |
-| Hosting | Azure App Service + Azure SQL |
+| Hosting | Azure App Service + Azure SQL (planned) |
 
 ## Project structure
 
@@ -40,7 +40,7 @@ src/BookingApi
 ├── Contracts/         Request/response DTOs and mapping
 ├── Infrastructure/    Error handling, admin key filter, clock, email, DI setup
 ├── Options/           Strongly typed, validated configuration
-└── wwwroot/           Front end (HTML, CSS, JavaScript)
+└── wwwroot/           Front end (in progress)
 tests/BookingApi.Tests
 ├── Unit/              SlotCalculator tests
 └── Integration/       Full HTTP tests against an in-memory database
@@ -98,15 +98,13 @@ dotnet test
 
 ## Database migrations
 
-The SQL Server schema is managed with EF Core migrations:
+The SQL Server schema is managed with EF Core migrations in `Data/Migrations`, applied automatically on startup. SQLite (local dev and tests) builds the schema directly from the model.
 
-```bash
-dotnet tool install --global dotnet-ef
-cd src/BookingApi
-dotnet ef migrations add InitialCreate --output-dir Data/Migrations
-```
+To add a migration after changing the model:
 
-Migrations are applied on startup. SQLite (local dev and tests) builds the schema directly from the model.
+    dotnet tool install --global dotnet-ef
+    cd src/BookingApi
+    dotnet ef migrations add <Name> --output-dir Data/Migrations
 
 ## Deploying to Azure
 
